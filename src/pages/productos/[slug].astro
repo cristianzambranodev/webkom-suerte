@@ -38,7 +38,7 @@ const sellos = [
       {p.frase && <blockquote>«{p.frase}»</blockquote>}
 
       <div class="buy">
-        <p class="price">{p.precio ?? 'Precio por chat'}</p>
+        <p class="price">{p.agotado ? 'Agotada por ahora' : p.precio ?? 'Precio por chat'}</p>
         <a class="cat-link" href={site.catalogo} target="_blank" rel="noopener">Ver precio en el catálogo de WhatsApp <Icon name="arrow-up-right" /></a>
         <form class="order" data-order data-nombre={p.nombre}>
           {conTalla && (
@@ -48,7 +48,7 @@ const sellos = [
           )}
           <button class="btn btn-red big" type="submit"><Icon name="whatsapp" /> La quiero</button>
         </form>
-        <a class="btn ghost" href={p.ig} target="_blank" rel="noopener"><Icon name="instagram" /> Verla en Instagram</a>
+        {p.ig && <a class="btn ghost" href={p.ig} target="_blank" rel="noopener"><Icon name="instagram" /> Verla en Instagram</a>}
       </div>
 
       <ul class="sellos">{sellos.map((s) => <li><span class="ic"><Icon name={s.i} /></span><span><strong>{s.t}</strong><small>{s.d}</small></span></li>)}</ul>

@@ -1,5 +1,7 @@
 // Configuración central del sitio. Edita aquí antes de publicar en el dominio definitivo.
 export const site = {
+  /** Catálogo del panel de Webkom. Vacío = usa la lista de src/data/productos.ts. También se puede dar con la variable PANEL_API. */
+  panelApi: '',
   name: 'Suerte',
   url: 'https://suerte.webkomagency.com',
   temporal: true, // true = no indexar mientras vive en el subdominio temporal

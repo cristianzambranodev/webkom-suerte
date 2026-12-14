@@ -1,11 +1,13 @@
 // Productos tomados del Instagram de Suerte (@suerte.ind), dic 2026: fotos y frases de sus publicaciones.
 // Sin precios: se confirman por WhatsApp o en su catálogo de WhatsApp Business.
+import { panelApi, leerPanel } from './panel';
+
 export type Producto = {
-  slug: string; nombre: string; categoria: 'Camisetas' | 'Camisas' | 'Accesorios';
-  detalle: string; frase?: string; foto: string; fotoAlt: string; ig: string; precio?: string;
+  slug: string; nombre: string; categoria: string; agotado?: boolean;
+  detalle: string; frase?: string; foto: string; fotoAlt: string; ig?: string; precio?: string;
 };
 const ig = (p: string) => `https://www.instagram.com/${p}`;
-export const productos: Producto[] = [
+const productosLocales: Producto[] = [
   { slug: 'rezarle-a-la-suerte', nombre: 'Hay que rezarle a la suerte', categoria: 'Camisetas', detalle: 'Camiseta blanca · estampado al frente',
     foto: '/productos/camiseta-rezarle-a-la-suerte.webp', fotoAlt: 'Camiseta blanca con la frase «Hay que rezarle a la suerte» en rojo y una mano tatuada', ig: ig('p/DVBn--xDWFL/') },
   { slug: 'golpe-de-fortuna', nombre: 'No es un golpe de fortuna', categoria: 'Camisetas', detalle: 'Camiseta negra · tigre y estrellas',
@@ -29,4 +31,15 @@ export const productos: Producto[] = [
   { slug: 'calcas', nombre: 'Calcas Suerte', categoria: 'Accesorios', detalle: 'Stickers de la marca',
     foto: '/productos/calcas.webp', fotoAlt: 'Calcas de Suerte con la mano y las llamas', ig: ig('reel/DSdIQBxDli9/') },
 ];
-export const categorias = ['Camisetas', 'Camisas', 'Accesorios'] as const;
+const categoriasLocales = ['Camisetas', 'Camisas', 'Accesorios'];
+
+// Con el panel de Webkom, Suerte maneja sus productos sin tocar código.
+const panel = panelApi ? await leerPanel() : null;
+export const categorias: string[] = panel ? panel.categorias.map((c) => c.nombre) : categoriasLocales;
+export const productos: Producto[] = panel
+  ? panel.productos.map((p) => ({
+      slug: p.slug, nombre: p.nombre, categoria: panel.categorias.find((c) => c.slug === p.cat)?.nombre ?? 'Otros',
+      detalle: p.detalle, frase: p.frase ?? undefined, foto: p.fotos[0].src, fotoAlt: p.fotos[0].alt,
+      ig: p.ig ?? undefined, precio: p.precio ?? undefined, agotado: p.agotado,
+    }))
+  : productosLocales;

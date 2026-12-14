@@ -15,7 +15,7 @@ const { p, eager = false } = Astro.props;
     <p class="det">{p.detalle}</p>
     {p.frase && <p class="frase">«{p.frase}»</p>}
     <div class="row">
-      <span class="price">{p.precio ?? 'Precio por chat'}</span>
+      <span class="price">{p.agotado ? 'Agotado' : p.precio ?? 'Precio por chat'}</span>
       <a class="btn btn-red small" href={waHref(`Hola Suerte, la quiero: ${p.nombre}`)} target="_blank" rel="noopener" aria-label={`La quiero: ${p.nombre}`}>La quiero</a>
     </div>
   </div>

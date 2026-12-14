@@ -1,0 +1,39 @@
+# Construye el sitio con el catálogo del panel de Webkom y lo sube al cPanel por FTP.
+# Se activa cuando el negocio presiona «Publicar en mi sitio» en el panel (evento panel-publicar),
+# o a mano desde la pestaña Actions. No corre con cada push, para no chocar con Vercel mientras exista.
+# Necesita en el repo (Settings > Secrets and variables > Actions):
+#   Variable  PANEL_API     https://panel.webkomagency.com/api/suerte.json
+#   Secreto   FTP_SERVIDOR  ftp.webkomagency.com (o el que muestre cPanel en «Cuentas FTP»)
+#   Secreto   FTP_USUARIO   la cuenta FTP creada solo para la carpeta de este sitio
+#   Secreto   FTP_CLAVE     la contraseña de esa cuenta FTP
+name: Publicar en cPanel
+on:
+  repository_dispatch:
+    types: [panel-publicar]
+  workflow_dispatch:
+concurrency:
+  group: publicar-cpanel
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          PANEL_API: ${{ vars.PANEL_API }}
+      - name: Subir a cPanel
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CLAVE }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ./
