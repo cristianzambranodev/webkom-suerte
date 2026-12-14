@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ProductTile from '../components/ProductTile.astro';
+import Icon from '../components/Icon.astro';
+import { productos, categorias } from '../data/productos';
+import { site } from '../site.config';
+---
+<Base title="Productos | Suerte" description="Camisetas, camisas beisboleras, tote bags y calcas de Suerte, diseño independiente de Medellín. Pide la tuya por WhatsApp.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Productos</p>
+      <h1>Elige la tuya</h1>
+      <p class="lead">Camisetas, camisas y accesorios con diseños propios. Escoge tu pieza y escríbenos por WhatsApp, o mira el catálogo completo con precios.</p>
+      <a class="btn btn-lime" style="margin-top:1.5rem" href={site.catalogo} target="_blank" rel="noopener"><Icon name="whatsapp" /> Catálogo de WhatsApp</a>
+      {site.preview && <p class="lead" style="margin-top:1.2rem;font-size:.95rem"><span class="ph">Provisional</span> Fotos y nombres tomados del Instagram de Suerte. Faltan precios y tallas.</p>}
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filtrar por categoría">
+        <button type="button" class="chip" aria-pressed="true" data-f="todo">Todo</button>
+        {categorias.map((c) => <button type="button" class="chip" aria-pressed="false" data-f={c}>{c}</button>)}
+      </div>
+      <div class="grid-p" id="grid">{productos.map((p, i) => <ProductTile p={p} eager={i < 2} />)}</div>
+    </div>
+  </section>
+  <section class="soon">
+    <div class="wrap soon-in">
+      <p class="tag">Lo que viene</p>
+      <h2 class="h-xl">Próximo lanzamiento</h2>
+      <p class="lead">{site.preview ? 'Aquí anunciamos la próxima colección o drop de Suerte.' : ''} {site.preview && <span class="ph">Pendiente</span>}</p>
+      <a class="btn" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Entérate primero en Instagram</a>
+    </div>
+  </section>
+</Base>
+<script>
+  const chips = document.querySelectorAll<HTMLButtonElement>('.chip');
+  const tiles = document.querySelectorAll<HTMLElement>('#grid .tile');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    tiles.forEach((t) => { t.hidden = !(chip.dataset.f === 'todo' || t.dataset.cat === chip.dataset.f); });
+  }));
+</script>
+<style>
+  .filters { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .chip { font: 700 .85rem var(--mono); text-transform: uppercase; padding: .55rem 1rem; border: 2.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed='true'] { background: var(--ink); color: var(--lime); }
+  .soon { background: var(--orange); border-block: 2.5px solid var(--ink); padding: clamp(3.5rem, 8vw, 6rem) 0; }
+  .soon-in { display: grid; gap: 1.2rem; justify-items: start; }
+  .soon .tag { background: var(--ink); color: var(--paper); padding: .3rem .6rem; border-radius: 6px; }
+  .soon .lead { color: var(--ink); }
+</style>

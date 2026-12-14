@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+const fotos = [
+  { src: '/proceso/etiquetado.webp', w: 480, h: 600, alt: 'Manos poniendo la etiqueta de Suerte a una prenda', t: 'Cada prenda, a mano', d: 'Etiquetamos, revisamos y empacamos pieza por pieza.' },
+  { src: '/proceso/calcas.webp', w: 480, h: 540, alt: 'Calcas de Suerte en su empaque', t: 'Cortamos, pegamos, armamos', d: '«No creemos en atajos, creemos en hacerlo bien, aunque tome más tiempo.»' },
+  { src: '/proceso/empaque-reutilizable.webp', w: 480, h: 540, alt: 'Empaque reutilizable negro con la mano en llamas', t: 'La suerte jamás se desecha', d: 'Empacamos en bolsas reutilizables, para que la bolsa también se quede contigo.' },
+];
+const tecnicas = [
+  { t: 'Ilustración', d: 'Personajes, símbolos y frases propias: la mano, el Daruma, el tigre.', c: 'var(--blue)', i: 'pen-tool' },
+  { t: 'Serigrafía', d: 'Diseños estampados capa por capa, color por color.', c: 'var(--red)', i: 'layers' },
+  { t: 'Bordado', d: 'Parches para llevar la suerte en la chaqueta, la gorra o la maleta.', c: 'var(--lime)', i: 'scissors' },
+  { t: 'Tufting', d: 'Tapetes y piezas tejidas a mano, hilo por hilo.', c: 'var(--orange)', i: 'spool' },
+  { t: 'Vinilo', d: 'Calcas y cortes para llevar la marca a otras superficies.', c: 'var(--paper-2)', i: 'sticker' },
+];
+---
+<Base title="Proceso | Suerte" description="Así se hace Suerte en Medellín: ilustración, serigrafía, bordado, tufting y vinilo. Sin atajos, pieza por pieza." image="/proceso/etiquetado.webp">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Proceso</p>
+      <h1>Sin atajos</h1>
+      <p class="lead">«Mientras otros esperan señales, nosotros cortamos, pegamos, armamos.»</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap gal">
+      {fotos.map((f) => (
+        <figure>
+          <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" />
+          <figcaption><strong>{f.t}</strong><span>{f.d}</span></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="tec">
+    <div class="wrap">
+      <h2 class="h-xl">Lo que hacemos</h2>
+      <ul class="list">
+        {tecnicas.map((t) => (
+          <li style={`--c:${t.c}`}><span class="ic"><Icon name={t.i} /></span><div><h3>{t.t}</h3><p>{t.d}</p></div></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ustedes">
+    <div class="wrap">
+      <p class="tag">Comunidad</p>
+      <h2 class="h-xl">La suerte también es de quien la lleva</h2>
+      <div class="collab">
+        <p class="tag">Colaboraciones</p>
+        <p class="c-name">Suerte × Rage Medellín</p>
+        <p class="note">Rage Medellín contó cómo Suerte, sin conocerlos, les llegó con una ilustración de su local.</p>
+        <a class="link" href="https://www.instagram.com/ragemedellin/reel/Dgik3cJtMD0/" target="_blank" rel="noopener">Ver la historia en Instagram <Icon name="arrow-up-right" /></a>
+      </div>
+      {site.preview && <p class="note"><span class="ph">Pendiente</span> Fotos de clientes usando sus piezas, con su permiso.</p>}
+      <a class="btn btn-blue" style="margin-top:1.5rem" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Etiquétanos en @suerte.ind</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .gal { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 1.4rem; align-items: start; }
+  @media (max-width: 860px) { .gal { grid-template-columns: 1fr 1fr; } .gal figure:first-child { grid-column: span 2; } }
+  @media (max-width: 520px) { .gal { grid-template-columns: 1fr; } .gal figure:first-child { grid-column: auto; } }
+  figure { margin: 0; border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
+  figure img { width: 100%; height: auto; }
+  figcaption { display: grid; gap: .3rem; padding: 1rem 1.1rem 1.2rem; border-top: 2.5px solid var(--ink); }
+  figcaption strong { font-family: var(--display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; }
+  figcaption span { font-size: .95rem; color: #3b3c38; }
+  .tec { background: var(--paper-2); border-block: 2.5px solid var(--ink); padding: clamp(4rem, 9vw, 6rem) 0; }
+  .list { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+  .list li { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 1.2rem; }
+  .ic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; background: var(--c); border: 2.5px solid var(--ink); border-radius: 12px; }
+  .ic :global(.icon) { width: 26px; height: 26px; }
+  .list h3 { font-size: 1.35rem; margin-bottom: .3rem; }
+  .list p { font-size: .95rem; color: #3b3c38; }
+  .ustedes { background: var(--ink); color: var(--paper); padding: clamp(4rem, 9vw, 6.5rem) 0; }
+  .ustedes .tag { color: var(--lime); }
+  .ustedes h2 { max-width: 16ch; margin: .8rem 0 2rem; }
+  .collab { border-top: 1px solid rgba(244,241,234,.2); padding: 2rem 0 1.2rem; }
+  .c-name { font-family: var(--display); font-size: clamp(1.8rem, 4.5vw, 3rem); margin-top: .4rem; }
+  .note { margin-top: .6rem; font-size: .95rem; opacity: .85; }
+  .link { display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem; color: var(--lime); font-weight: 700; text-underline-offset: 3px; }
+</style>

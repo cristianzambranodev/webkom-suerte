@@ -1,0 +1,44 @@
+---
+import type { Producto } from '../data/productos';
+import { waHref } from '../lib/contact';
+interface Props { p: Producto; eager?: boolean; }
+const { p, eager = false } = Astro.props;
+---
+<article class="tile" data-cat={p.categoria}>
+  <div class="art">
+    <img src={p.foto} alt={p.fotoAlt} width="480" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="cat">{p.categoria}</span>
+  </div>
+  <div class="body">
+    <h3>{p.nombre}</h3>
+    <p class="det">{p.detalle}</p>
+    {p.frase && <p class="frase">«{p.frase}»</p>}
+    <div class="row">
+      <span class="price">{p.precio ?? 'Precio por chat'}</span>
+      <a class="btn btn-red small" href={waHref(`Hola Suerte, la quiero: ${p.nombre}`)} target="_blank" rel="noopener" aria-label={`Pedir ${p.nombre} por WhatsApp`}>La quiero</a>
+    </div>
+  </div>
+</article>
+<style>
+  .tile { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+  .tile:hover { transform: translate(-2px, -3px); box-shadow: 8px 9px 0 var(--ink); }
+  .art { position: relative; aspect-ratio: 4 / 5; background: #fff; border-bottom: 2.5px solid var(--ink); }
+  .art img { width: 100%; height: 100%; object-fit: cover; }
+  .cat { position: absolute; top: .7rem; left: .7rem; font: 700 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--lime); border: 2px solid var(--ink); border-radius: 999px; padding: .15rem .55rem; }
+  .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
+  h3 { font-size: 1.25rem; line-height: 1.05; }
+  .det { font: .8rem var(--mono); color: var(--gray); }
+  .frase { font-size: .9rem; font-style: italic; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; margin-top: auto; padding-top: .7rem; }
+  .price { font-weight: 700; font-size: .95rem; }
+  .small { padding: .5rem 1rem; font-size: .88rem; box-shadow: 3px 3px 0 var(--ink); }
+  @media (max-width: 600px) {
+    .body { padding: .75rem .8rem .9rem; }
+    h3 { font-size: 1.02rem; }
+    .det, .frase { display: none; }
+    .row { flex-direction: column; align-items: stretch; gap: .5rem; padding-top: .4rem; }
+    .price { font-size: .82rem; }
+    .small { justify-content: center; padding: .45rem .7rem; }
+    .cat { font-size: .6rem; }
+  }
+</style>

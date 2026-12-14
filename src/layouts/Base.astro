@@ -1,0 +1,97 @@
+---
+import '@fontsource/bowlby-one/400.css';
+import '@fontsource/space-mono/400.css';
+import '@fontsource/space-mono/700.css';
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Mark from '../components/Mark.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { waHref } from '../lib/contact';
+interface Props { title: string; description: string; jsonld?: object; image?: string; }
+const { title, description, jsonld, image = '/marca/mano-suerte.webp' } = Astro.props;
+const ogImage = new URL(image, site.url).href;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ld = jsonld ?? { '@context': 'https://schema.org', '@type': 'ClothingStore', name: 'Suerte', url: site.url, slogan: 'La suerte no es azar. Se lleva puesta.', logo: new URL('/marca/mano-suerte-avatar.webp', site.url).href, image: ogImage, address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressCountry: 'CO' }, sameAs: [site.instagram] };
+const links = [{ href: '/suerte/', label: 'Suerte' }, { href: '/productos/', label: 'Productos' }, { href: '/proceso/', label: 'Proceso' }, { href: '/contacto/', label: 'Contacto' }];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {site.temporal && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#5249FC" />
+  <link rel="icon" href="/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" /><meta property="og:locale" content="es_CO" /><meta property="og:site_name" content="Suerte" />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} /><meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  {site.preview && <div class="preview-bar" role="note">Vista previa de Webkom · Fotos y textos tomados de @suerte.ind. Falta confirmar precios y WhatsApp.</div>}
+  <header class="hdr">
+    <div class="wrap bar">
+      <a href="/" class="brand" aria-label="Suerte, inicio"><Mark size={42} /><span>Suerte</span></a>
+      <nav aria-label="Principal"><ul id="menu" class="menu">
+        {links.map((l) => <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul></nav>
+      <a class="btn btn-lime cta" href={site.catalogo} target="_blank" rel="noopener">Elige la tuya</a>
+      <button class="toggle" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><Icon name="menu" /></button>
+    </div>
+  </header>
+  <main id="main"><slot /></main>
+  <footer class="ftr">
+    <div class="wrap">
+      <p class="big">La suerte no es azar.<br /><span>Se lleva puesta.</span></p>
+      <div class="cols">
+        <div><p class="tag">Hecho en</p><p>Medellín, Colombia</p></div>
+        <div><p class="tag">Compra</p><p><a href={site.catalogo} target="_blank" rel="noopener">Catálogo de WhatsApp</a></p></div>
+        <div><p class="tag">Síguenos</p><p><a href={site.instagram} target="_blank" rel="noopener">@suerte.ind</a></p></div>
+        <div><p class="tag">#diseñoindependiente</p><p>#compralocal</p></div>
+      </div>
+      <div class="legal"><span>© {new Date().getFullYear()} Suerte · Marca independiente</span><span>Sitio por <a href="https://webkomagency.com" target="_blank" rel="noopener">Webkom</a></span></div>
+    </div>
+  </footer>
+  <a class="float" href={waHref('Hola Suerte, quiero información')} target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><Icon name="whatsapp" /></a>
+  <script>
+    const btn = document.querySelector<HTMLButtonElement>('.hdr .toggle');
+    const menu = document.getElementById('menu');
+    btn?.addEventListener('click', () => { const open = btn.getAttribute('aria-expanded') === 'true'; btn.setAttribute('aria-expanded', String(!open)); btn.setAttribute('aria-label', open ? 'Abrir menú' : 'Cerrar menú'); menu?.classList.toggle('open', !open); });
+  </script>
+</body>
+</html>
+<style>
+  .hdr { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 2.5px solid var(--ink); }
+  .bar { display: flex; align-items: center; gap: 1.2rem; height: 72px; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-right: auto; font-family: var(--display); font-size: 1.6rem; }
+  .menu { display: flex; list-style: none; margin: 0; padding: 0; gap: .2rem; }
+  .menu a { font: 700 .85rem var(--mono); text-transform: uppercase; letter-spacing: .06em; text-decoration: none; padding: .5rem .8rem; border-radius: 999px; border: 2px solid transparent; }
+  .menu a:hover { border-color: var(--ink); }
+  .menu a[aria-current='page'] { background: var(--ink); color: var(--paper); }
+  .cta { padding: .6rem 1.1rem; font-size: .9rem; box-shadow: 3px 3px 0 var(--ink); }
+  .toggle { display: none; width: 46px; height: 46px; padding: 10px; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); cursor: pointer; }
+  @media (max-width: 780px) {
+    .toggle { display: block; } .cta { display: none; }
+    nav { position: absolute; inset: 72px 0 auto; }
+    .menu { display: none; flex-direction: column; background: var(--paper); border-bottom: 2.5px solid var(--ink); padding: 1rem 1.25rem 1.5rem; }
+    .menu.open { display: flex; }
+    .menu a { font: 400 1.8rem var(--display); text-transform: none; letter-spacing: 0; padding: .4rem 0; }
+    .menu a[aria-current='page'] { background: none; color: var(--blue); }
+  }
+  .ftr { background: var(--ink); color: var(--paper); padding: 4.5rem 0 2rem; margin-top: 0; }
+  .big { font-family: var(--display); font-size: clamp(2.2rem, 7vw, 5rem); line-height: 1; }
+  .big span { color: var(--lime); }
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(244,241,234,.2); }
+  .cols .tag { color: var(--lime); margin-bottom: .3rem; }
+  .cols a { text-decoration-color: var(--lime); text-underline-offset: 3px; }
+  @media (max-width: 780px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .legal { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; font: .8rem var(--mono); opacity: .7; }
+  .float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 60; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+  .float :global(svg) { width: 30px; height: 30px; }
+</style>

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+---
+<Base title="La marca | Suerte" description="Suerte es diseño independiente desde Medellín. La suerte no es azar: se construye con esfuerzo, dedicación y una meta clara.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="tag">Suerte</p>
+      <h1>No es azar.</h1>
+      <p class="lead">Suerte es una marca de diseño independiente de Medellín: ropa, accesorios, serigrafía, ilustración y tufting.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap two">
+      <div class="text">
+        <p class="drop">Suerte está hecha para quienes van entendiendo que la suerte no es algo efímero ni algo que sucede porque sí.</p>
+        <p>La suerte es todo lo que se va generando a partir del esfuerzo y la dedicación, cuando hay una meta y un objetivo claros. Por eso no se espera: se trabaja, se diseña y se lleva puesta.</p>
+        {site.preview && <p class="note"><span class="ph">Provisional</span> Texto basado en lo que nos contaste. Lo ajustamos contigo.</p>}
+      </div>
+      <aside class="card">
+        <p class="jp" lang="ja">七転び八起き</p>
+        <p class="tr">Cae siete veces, levántate ocho.</p>
+        <p class="tag">Daruma · Colección Suerte</p>
+      </aside>
+    </div>
+  </section>
+  <section class="who">
+    <div class="wrap who-in">
+      <img class="portrait" src="/marca/mano-suerte.webp" alt="La mano de Suerte con llamas azules" width="720" height="720" loading="lazy" />
+      <div>
+        <p class="tag">La mano</p>
+        <h2 class="h-xl">La suerte se lleva tatuada</h2>
+        <p class="lead" style="margin-top:1rem">Los cuernos y el fuego son el sello de la marca: en las etiquetas, los parches, las calcas y los empaques. «Diciembre es el mes donde todos piden suerte. Nosotros ya la tenemos tatuada.»</p>
+        {site.preview && <p class="note"><span class="ph">Pendiente</span> Historia y foto de quien está detrás de Suerte.</p>}
+        <a class="btn btn-lime" style="margin-top:2rem" href="/productos/">Ver productos <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: start; }
+  @media (max-width: 860px) { .two { grid-template-columns: 1fr; } }
+  .text { display: grid; gap: 1.4rem; font-size: 1.2rem; max-width: 60ch; }
+  .drop { font-family: var(--display); font-size: clamp(1.6rem, 3.6vw, 2.4rem); line-height: 1.15; }
+  .note { font-size: .9rem; color: var(--gray); }
+  .card { background: var(--ink); color: var(--paper); border-radius: 18px; padding: 2rem; box-shadow: 8px 8px 0 var(--red); transform: rotate(1.5deg); }
+  .jp { font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 800; color: var(--lime); line-height: 1.1; }
+  .tr { font-family: var(--display); font-size: 1.5rem; margin: 1rem 0; }
+  .who { background: var(--lime); border-block: 2.5px solid var(--ink); padding: clamp(4rem, 9vw, 6.5rem) 0; }
+  .who-in { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: center; }
+  @media (max-width: 860px) { .who-in { grid-template-columns: 1fr; } }
+  .portrait { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2.5px solid var(--ink); border-radius: 50% 50% 18px 18px; box-shadow: var(--shadow); }
+</style>

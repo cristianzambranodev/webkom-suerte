@@ -1,0 +1,36 @@
+---
+// Iconos reales: Lucide (interfaz) y Simple Icons (marcas). Se leen del paquete en el build; no se cargan librerías en el navegador.
+import fs from 'node:fs';
+import path from 'node:path';
+interface Props { name: string; label?: string; class?: string; size?: number | string; }
+const { name, label, class: cls, size } = Astro.props;
+const alias: Record<string, string> = {
+  whatsapp: 'si:whatsapp', instagram: 'si:instagram', threads: 'si:threads', tiktok: 'si:tiktok', facebook: 'si:facebook',
+  arrow: 'lu:arrow-right', 'arrow-up-right': 'lu:arrow-up-right', truck: 'lu:truck', chat: 'lu:message-circle', spark: 'lu:sparkles',
+  menu: 'lu:menu', close: 'lu:x',
+};
+const key = alias[name] ?? (name.includes(':') ? name : `lu:${name}`);
+const [set, id] = key.split(':');
+const rel = set === 'si' ? `simple-icons/icons/${id}.svg` : `lucide-static/icons/${id}.svg`;
+let file = '';
+for (let d = process.cwd(), i = 0; i < 8; i++, d = path.dirname(d)) {
+  const p = path.join(d, 'node_modules', rel);
+  if (fs.existsSync(p)) { file = p; break; }
+}
+if (!file) throw new Error(`Icono no encontrado: ${rel}`);
+const inner = fs.readFileSync(file, 'utf8')
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/^[\s\S]*?<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/<title>[\s\S]*?<\/title>/, '')
+  .trim();
+const paint = set === 'si'
+  ? { fill: 'currentColor' }
+  : { fill: 'none', stroke: 'currentColor', 'stroke-width': '1.75', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
+---
+<svg
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class:list={['icon', cls]} focusable="false"
+  width={size} height={size}
+  {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': 'true' })}
+  {...paint} set:html={inner}
+/>
