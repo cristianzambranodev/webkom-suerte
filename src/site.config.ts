@@ -4,7 +4,7 @@ export const site = {
   url: 'https://suerte.webkomagency.com',
   temporal: true, // true = no indexar mientras vive en el subdominio temporal
   preview: false,  // true = muestra la franja de vista previa y las marcas de contenido provisional
-  /** Número público del catálogo de WhatsApp Business de su bio (wa.me/c/573125350016). Confirmar con Suerte. */
+  /** WhatsApp Business de Suerte, confirmado por Cristian el 14 dic (wa.me/c/573125350016). */
   whatsapp: '573125350016',
   catalogo: 'https://wa.me/c/573125350016',
   contactFallback: { label: 'DM de Instagram', href: 'https://ig.me/m/suerte.ind' },

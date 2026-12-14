@@ -26,6 +26,7 @@ import { waHref } from '../lib/contact';
           </select>
         </label>
         <label>Cuéntanos<textarea data-label="Mensaje" name="mensaje" rows="4" required></textarea></label>
+        <label class="consent"><input type="checkbox" required /> <span>Autorizo el tratamiento de mis datos según la <a href="/tratamiento-de-datos/">política de tratamiento de datos</a>.</span></label>
         <button class="btn btn-red" type="submit"><Icon name="whatsapp" /> Enviar por WhatsApp</button>
         <p class="status" data-status role="status" aria-live="polite"></p>
       </form>
@@ -57,4 +58,8 @@ import { waHref } from '../lib/contact';
   .box :global(svg) { width: 36px; height: 36px; }
   .b1 { background: var(--lime); } .b2 { background: var(--blue); color: #fff; } .b3 { background: var(--red); color: #fff; grid-column: span 2; aspect-ratio: auto; min-height: 130px; }
   .where { grid-column: span 2; }
+
+  .consent { display: grid !important; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; font-size: .88rem; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.5; }
+  .consent input { width: 18px !important; height: 18px; margin: .15rem 0 0; padding: 0; accent-color: var(--ink); }
+  .consent a { text-decoration: underline; text-underline-offset: 2px; }
 </style>

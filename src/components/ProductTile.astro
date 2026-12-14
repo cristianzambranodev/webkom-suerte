@@ -5,7 +5,7 @@ interface Props { p: Producto; eager?: boolean; }
 const { p, eager = false } = Astro.props;
 ---
 <article class="tile" data-cat={p.categoria}>
-  <a class="art" href={`/productos/${p.slug}/`} aria-label={`Ver ${p.nombre}`}>
+  <a class="art" href={`/productos/${p.slug}/`} aria-label={`${p.categoria}. Ver detalle de ${p.nombre}`}>
     <img src={p.foto} alt={p.fotoAlt} width="480" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     <span class="cat">{p.categoria}</span>
     <span class="peek">Ver detalle</span>
@@ -16,7 +16,7 @@ const { p, eager = false } = Astro.props;
     {p.frase && <p class="frase">«{p.frase}»</p>}
     <div class="row">
       <span class="price">{p.precio ?? 'Precio por chat'}</span>
-      <a class="btn btn-red small" href={waHref(`Hola Suerte, la quiero: ${p.nombre}`)} target="_blank" rel="noopener" aria-label={`Pedir ${p.nombre} por WhatsApp`}>La quiero</a>
+      <a class="btn btn-red small" href={waHref(`Hola Suerte, la quiero: ${p.nombre}`)} target="_blank" rel="noopener" aria-label={`La quiero: ${p.nombre}`}>La quiero</a>
     </div>
   </div>
 </article>

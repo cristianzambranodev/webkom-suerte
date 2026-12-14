@@ -8,11 +8,11 @@ import { site } from '../site.config';
 import { waHref } from '../lib/contact';
 const destacados = ['rezarle-a-la-suerte', 'daruma-verde', 'beisbolera-roja', 'golpe-de-fortuna'].map((s) => productos.find((p) => p.slug === s)!);
 const tecnicas = [
-  { t: 'Serigrafía', c: 'var(--red)' }, { t: 'Ilustración', c: 'var(--blue)' }, { t: 'Tufting', c: 'var(--orange)' },
+  { t: 'Serigrafía', c: 'var(--red)', w: true }, { t: 'Ilustración', c: 'var(--blue)', w: true }, { t: 'Tufting', c: 'var(--orange)' },
   { t: 'Bordado', c: 'var(--lime)' }, { t: 'Vinilo', c: 'var(--paper)' },
 ];
 ---
-<Base title="Suerte | Diseño independiente y streetwear en Medellín" description="La suerte no es azar, se lleva puesta. Camisetas, camisas beisboleras, tote bags y calcas de Suerte, diseño independiente de Medellín. Elige la tuya y pide por WhatsApp." image="/marca/mano-suerte.webp">
+<Base title="Suerte | Diseño independiente y streetwear en Medellín" description="La suerte no es azar, se lleva puesta. Camisetas, beisboleras, tote bags y calcas de diseño independiente en Medellín. Pide la tuya por WhatsApp." image="/marca/mano-suerte.webp">
   <section class="hero">
     <div class="wrap hero-in">
       <div class="copy">
@@ -32,7 +32,7 @@ const tecnicas = [
   </section>
 
   <div class="strip" aria-label="Técnicas">
-    {tecnicas.map((t) => <span style={`--c:${t.c}`}>{t.t}</span>)}
+    {tecnicas.map((t) => <span style={`--c:${t.c}${t.w ? ';color:#fff' : ''}`}>{t.t}</span>)}
   </div>
 
   <section class="section">
