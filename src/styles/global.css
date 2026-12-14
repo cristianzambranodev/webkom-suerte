@@ -39,3 +39,6 @@ p { margin: 0; }
 .grid-p { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 1.6rem; }
 @media (max-width: 600px) { .grid-p { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; } }
 .icon { width: 1.15em; height: 1.15em; flex: none; display: inline-block; }
+
+/* Los campos de texto no se estiran */
+textarea { resize: none; }
