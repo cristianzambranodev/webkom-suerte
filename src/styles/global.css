@@ -42,3 +42,4 @@ p { margin: 0; }
 
 /* Los campos de texto no se estiran */
 textarea { resize: none; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

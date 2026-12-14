@@ -1,0 +1,72 @@
+{
+ "/productos/beisbolera-negra.webp": {
+  "w": 480,
+  "sm": "/productos/beisbolera-negra-sm.webp",
+  "smw": 320
+ },
+ "/productos/beisbolera-roja.webp": {
+  "w": 480,
+  "sm": "/productos/beisbolera-roja-sm.webp",
+  "smw": 320
+ },
+ "/productos/calcas.webp": {
+  "w": 480,
+  "sm": "/productos/calcas-sm.webp",
+  "smw": 320
+ },
+ "/productos/camiseta-daruma-verde.webp": {
+  "w": 480,
+  "sm": "/productos/camiseta-daruma-verde-sm.webp",
+  "smw": 320
+ },
+ "/productos/camiseta-golpe-de-fortuna.webp": {
+  "w": 480,
+  "sm": "/productos/camiseta-golpe-de-fortuna-sm.webp",
+  "smw": 320
+ },
+ "/productos/camiseta-parche-suerte.webp": {
+  "w": 480,
+  "sm": "/productos/camiseta-parche-suerte-sm.webp",
+  "smw": 320
+ },
+ "/productos/camiseta-rezarle-a-la-suerte.webp": {
+  "w": 480,
+  "sm": "/productos/camiseta-rezarle-a-la-suerte-sm.webp",
+  "smw": 320
+ },
+ "/productos/esqueleto-daruma.webp": {
+  "w": 480,
+  "sm": "/productos/esqueleto-daruma-sm.webp",
+  "smw": 320
+ },
+ "/productos/tote-bag.webp": {
+  "w": 480,
+  "sm": "/productos/tote-bag-sm.webp",
+  "smw": 320
+ },
+ "/marca/mano-suerte-avatar.webp": {
+  "w": 512,
+  "sm": "/marca/mano-suerte-avatar-sm.webp",
+  "smw": 240
+ },
+ "/marca/mano-suerte.webp": {
+  "w": 720,
+  "sm": "/marca/mano-suerte-sm.webp",
+  "smw": 480
+ },
+ "/proceso/calcas.webp": {
+  "w": 480,
+  "sm": "/proceso/calcas-sm.webp",
+  "smw": 320
+ },
+ "/proceso/empaque-reutilizable.webp": {
+  "w": 480,
+  "sm": "/proceso/empaque-reutilizable-sm.webp",
+  "smw": 320
+ },
+ "/proceso/etiquetado.webp": {
+  "w": 480,
+  "sm": "/proceso/etiquetado-sm.webp",
+  "smw": 320
+ }
+}
