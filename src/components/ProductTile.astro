@@ -5,12 +5,13 @@ interface Props { p: Producto; eager?: boolean; }
 const { p, eager = false } = Astro.props;
 ---
 <article class="tile" data-cat={p.categoria}>
-  <div class="art">
+  <a class="art" href={`/productos/${p.slug}/`} aria-label={`Ver ${p.nombre}`}>
     <img src={p.foto} alt={p.fotoAlt} width="480" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async" />
     <span class="cat">{p.categoria}</span>
-  </div>
+    <span class="peek">Ver detalle</span>
+  </a>
   <div class="body">
-    <h3>{p.nombre}</h3>
+    <h3><a href={`/productos/${p.slug}/`}>{p.nombre}</a></h3>
     <p class="det">{p.detalle}</p>
     {p.frase && <p class="frase">«{p.frase}»</p>}
     <div class="row">
@@ -23,7 +24,13 @@ const { p, eager = false } = Astro.props;
   .tile { background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
   .tile:hover { transform: translate(-2px, -3px); box-shadow: 8px 9px 0 var(--ink); }
   .art { position: relative; aspect-ratio: 4 / 5; background: #fff; border-bottom: 2.5px solid var(--ink); }
-  .art img { width: 100%; height: 100%; object-fit: cover; }
+  .art { display: block; overflow: hidden; }
+  .art img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover .art img { transform: scale(1.04); }
+  .peek { position: absolute; right: .7rem; bottom: .7rem; font: 700 .68rem var(--mono); text-transform: uppercase; background: var(--ink); color: var(--paper); border-radius: 999px; padding: .3rem .7rem; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  .tile:hover .peek { opacity: 1; transform: none; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   .cat { position: absolute; top: .7rem; left: .7rem; font: 700 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--lime); border: 2px solid var(--ink); border-radius: 999px; padding: .15rem .55rem; }
   .body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; flex: 1; }
   h3 { font-size: 1.25rem; line-height: 1.05; }

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { productos } from '../data/productos';
+const fichas = productos.filter((p) => p.frase).map((p) => ({ f: p.frase, n: p.nombre, s: p.slug, img: p.foto }));
+---
+<section class="tira">
+  <div class="wrap tira-in">
+    <div class="txt">
+      <p class="tag">Juega</p>
+      <h2 class="h-xl">Tira tu suerte</h2>
+      <p class="lead">Toca la carta y deja que la suerte escoja la pieza que te va a acompañar.</p>
+      <button class="btn btn-red" type="button" data-tirar><Icon name="dices" /> Tirar la suerte</button>
+    </div>
+    <div class="carta" data-carta aria-live="polite">
+      <div class="cara frente">
+        <img src="/marca/mano-suerte-avatar.webp" alt="" width="120" height="120" />
+        <p class="jp" lang="ja">運</p>
+        <p class="hint">Toca para tirar</p>
+      </div>
+      <a class="cara dorso" data-res href={`/productos/${fichas[0].s}/`}>
+        <img data-img src={fichas[0].img} alt="" width="240" height="300" loading="lazy" />
+        <span class="frase" data-f>«{fichas[0].f}»</span>
+        <span class="pieza"><span data-n>{fichas[0].n}</span><Icon name="arrow" /></span>
+      </a>
+    </div>
+  </div>
+  <script type="application/json" data-fichas set:html={JSON.stringify(fichas)} />
+</section>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-carta]');
+  const fichas = JSON.parse(document.querySelector('[data-fichas]')?.textContent || '[]');
+  let last = -1;
+  const tirar = () => {
+    if (!box || !fichas.length) return;
+    let i = Math.floor(Math.random() * fichas.length); if (i === last) i = (i + 1) % fichas.length; last = i;
+    const x = fichas[i];
+    box.classList.remove('vuelta'); box.classList.add('shake');
+    setTimeout(() => {
+      box.classList.remove('shake');
+      (box.querySelector('[data-img]') as HTMLImageElement).src = x.img;
+      box.querySelector('[data-f]')!.textContent = `«${x.f}»`;
+      box.querySelector('[data-n]')!.textContent = x.n;
+      (box.querySelector('[data-res]') as HTMLAnchorElement).href = `/productos/${x.s}/`;
+      box.classList.add('vuelta');
+    }, 450);
+  };
+  document.querySelector('[data-tirar]')?.addEventListener('click', tirar);
+  box?.querySelector('.frente')?.addEventListener('click', tirar);
+</script>
+<style>
+  .tira { background: var(--ink); color: var(--paper); border-block: 2.5px solid var(--ink); padding: clamp(4rem, 9vw, 6.5rem) 0; overflow: hidden; background-image: radial-gradient(rgba(244,241,234,.08) 1.4px, transparent 1.8px); background-size: 9px 9px; }
+  .tira-in { display: grid; grid-template-columns: 1fr minmax(260px, 340px); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .tira .tag { color: var(--lime); }
+  .tira h2 { margin: .7rem 0 1rem; color: var(--paper); }
+  .tira .lead { color: rgba(244,241,234,.8); margin-bottom: 1.8rem; }
+  .carta { position: relative; aspect-ratio: 3 / 4.2; perspective: 1200px; }
+  .cara { position: absolute; inset: 0; border: 3px solid var(--paper); border-radius: 22px; backface-visibility: hidden; transition: transform .7s cubic-bezier(.2,.8,.2,1); box-shadow: 10px 10px 0 var(--blue); }
+  .frente { display: grid; place-items: center; align-content: center; gap: .6rem; background: var(--red); cursor: pointer; text-align: center; background-image: repeating-linear-gradient(45deg, rgba(0,0,0,.08) 0 10px, transparent 10px 20px); }
+  .frente img { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--paper); }
+  .jp { font-size: clamp(4rem, 10vw, 6rem); line-height: 1; font-weight: 900; color: var(--paper); }
+  .hint { font: 700 .75rem var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+  .dorso { display: grid; grid-template-rows: 1fr auto auto; background: var(--paper); color: var(--ink); text-decoration: none; overflow: hidden; transform: rotateY(180deg); }
+  .dorso img { width: 100%; height: 100%; object-fit: cover; min-height: 0; border-bottom: 3px solid var(--ink); }
+  .frase { font-family: var(--display); font-size: 1.15rem; line-height: 1.15; padding: .9rem 1rem .4rem; }
+  .pieza { display: flex; justify-content: space-between; align-items: center; padding: 0 1rem 1rem; font: 700 .78rem var(--mono); text-transform: uppercase; color: var(--blue); }
+  .vuelta .frente { transform: rotateY(-180deg); }
+  .vuelta .dorso { transform: rotateY(0); }
+  .shake { animation: sh .45s ease; }
+  @keyframes sh { 0%, 100% { transform: none; } 25% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.02); } 75% { transform: rotate(-2deg); } }
+  @media (max-width: 760px) { .tira-in { grid-template-columns: 1fr; } .carta { width: min(100%, 300px); justify-self: center; } }
+</style>

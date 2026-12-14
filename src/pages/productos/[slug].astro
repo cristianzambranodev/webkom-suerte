@@ -1,0 +1,145 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductTile from '../../components/ProductTile.astro';
+import Icon from '../../components/Icon.astro';
+import { productos } from '../../data/productos';
+import { site } from '../../site.config';
+import { waHref } from '../../lib/contact';
+export function getStaticPaths() { return productos.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const conTalla = p.categoria !== 'Accesorios';
+const otros = [...productos.filter((x) => x.slug !== p.slug && x.categoria === p.categoria), ...productos.filter((x) => x.categoria !== p.categoria)].slice(0, 3);
+const i = productos.findIndex((x) => x.slug === p.slug);
+const prev = productos[(i - 1 + productos.length) % productos.length];
+const next = productos[(i + 1) % productos.length];
+const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.nombre, image: new URL(p.foto, site.url).href, description: `${p.detalle}. ${p.frase ?? ''}`.trim(), category: p.categoria, brand: { '@type': 'Brand', name: 'Suerte' } };
+const sellos = [
+  { i: 'pen-tool', t: 'Diseño propio', d: 'Ilustrado por Suerte.' },
+  { i: 'map-pin', t: `Hecho en ${site.city}`, d: 'Pieza por pieza, sin atajos.' },
+  { i: 'package', t: 'Empaque reutilizable', d: 'La suerte jamás se desecha.' },
+];
+---
+<Base title={`${p.nombre} | Suerte`} description={`${p.nombre}: ${p.detalle.toLowerCase()}. Diseño independiente de Suerte, ${site.city}. Pídela por WhatsApp.`} image={p.foto} jsonld={ld}>
+  <nav class="crumbs wrap" aria-label="Ruta"><a href="/productos/">Productos</a><Icon name="chevron-right" /><span>{p.categoria}</span></nav>
+
+  <section class="pdp wrap">
+    <div class="gal">
+      <figure class="ph-main">
+        <img src={p.foto} alt={p.fotoAlt} width="720" height="900" fetchpriority="high" />
+        <span class="cat">{p.categoria}</span>
+      </figure>
+      <span class="stamp" aria-hidden="true"><img src="/marca/mano-suerte-avatar.webp" alt="" width="96" height="96" />Hecho en {site.city}</span>
+    </div>
+
+    <div class="info">
+      <p class="tag">Suerte · {p.categoria}</p>
+      <h1>{p.nombre}</h1>
+      <p class="det">{p.detalle}</p>
+      {p.frase && <blockquote>«{p.frase}»</blockquote>}
+
+      <div class="buy">
+        <p class="price">{p.precio ?? 'Precio por chat'}</p>
+        <a class="cat-link" href={site.catalogo} target="_blank" rel="noopener">Ver precio en el catálogo de WhatsApp <Icon name="arrow-up-right" /></a>
+        <form class="order" data-order data-nombre={p.nombre}>
+          {conTalla && (
+            <label>¿Qué talla usas? <small>(opcional)</small>
+              <input name="talla" type="text" autocomplete="off" placeholder="Escríbela aquí" maxlength="20" />
+            </label>
+          )}
+          <button class="btn btn-red big" type="submit"><Icon name="whatsapp" /> La quiero</button>
+        </form>
+        <a class="btn ghost" href={p.ig} target="_blank" rel="noopener"><Icon name="instagram" /> Verla en Instagram</a>
+      </div>
+
+      <ul class="sellos">{sellos.map((s) => <li><span class="ic"><Icon name={s.i} /></span><span><strong>{s.t}</strong><small>{s.d}</small></span></li>)}</ul>
+    </div>
+  </section>
+
+  <nav class="pager wrap" aria-label="Otros productos">
+    <a href={`/productos/${prev.slug}/`}><Icon name="arrow-left" /><span><small>Anterior</small>{prev.nombre}</span></a>
+    <a class="nx" href={`/productos/${next.slug}/`}><span><small>Siguiente</small>{next.nombre}</span><Icon name="arrow" /></a>
+  </nav>
+
+  <section class="more">
+    <div class="wrap">
+      <h2 class="h-xl">También te puede<br />traer suerte</h2>
+      <div class="grid-p">{otros.map((o) => <ProductTile p={o} />)}</div>
+    </div>
+  </section>
+
+  <div class="sticky-buy" aria-hidden="true">
+    <span>{p.nombre}</span>
+    <a class="btn btn-red" href={waHref(`Hola Suerte, la quiero: ${p.nombre}`)} target="_blank" rel="noopener" tabindex="-1"><Icon name="whatsapp" /> La quiero</a>
+  </div>
+</Base>
+<script>
+  import { site } from '../../site.config';
+  document.querySelectorAll<HTMLFormElement>('[data-order]').forEach((f) => f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const talla = (f.elements.namedItem('talla') as HTMLInputElement | null)?.value.trim();
+    const txt = `Hola Suerte, la quiero: ${f.dataset.nombre}${talla ? ` · talla ${talla}` : ''}`;
+    const url = site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(txt)}` : site.contactFallback.href;
+    window.open(url, '_blank', 'noopener');
+  }));
+  const bar = document.querySelector<HTMLElement>('.sticky-buy');
+  const box = document.querySelector('.buy');
+  if (bar && box) {
+    new IntersectionObserver(([e]) => {
+      const pasado = !e.isIntersecting && e.boundingClientRect.top < 0;
+      bar.classList.toggle('on', pasado);
+    }).observe(box);
+  }
+</script>
+<style>
+  .crumbs { display: flex; align-items: center; gap: .35rem; padding: 1.4rem 0 0; font: 700 .78rem var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .crumbs a { color: var(--blue); text-decoration: none; }
+  .crumbs :global(.icon) { width: 14px; height: 14px; }
+  .pdp { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); padding: 1.6rem 0 clamp(3rem, 7vw, 5rem); align-items: start; }
+  @media (max-width: 860px) { .pdp { grid-template-columns: 1fr; } }
+  .gal { position: relative; position: sticky; top: 90px; }
+  @media (max-width: 860px) { .gal { position: relative; top: 0; } }
+  .ph-main { margin: 0; position: relative; border: 2.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 10px 10px 0 var(--ink); }
+  .ph-main img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .cat { position: absolute; top: 1rem; left: 1rem; font: 700 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; background: var(--lime); border: 2px solid var(--ink); border-radius: 999px; padding: .2rem .65rem; }
+  .stamp { position: absolute; right: -.8rem; bottom: -1.2rem; display: grid; justify-items: center; gap: .1rem; width: 116px; padding: .6rem .4rem .7rem; background: var(--paper); border: 2.5px solid var(--ink); border-radius: 50%; aspect-ratio: 1; align-content: center; text-align: center; font: 700 .58rem/1.1 var(--mono); text-transform: uppercase; transform: rotate(-12deg); box-shadow: 4px 4px 0 var(--ink); }
+  .stamp img { width: 52px; height: 52px; border-radius: 50%; }
+  .info { display: grid; gap: 1rem; align-content: start; padding-top: .4rem; }
+  .info .tag { color: var(--blue); }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: .95; }
+  .det { font: .9rem var(--mono); color: var(--gray); }
+  blockquote { margin: .4rem 0 0; padding: 1rem 1.2rem; background: var(--lime); border: 2.5px solid var(--ink); border-radius: 14px; font-family: var(--display); font-size: clamp(1.15rem, 2.4vw, 1.5rem); line-height: 1.15; box-shadow: 4px 4px 0 var(--ink); transform: rotate(-1deg); }
+  .buy { display: grid; gap: .8rem; padding: 1.4rem; background: #fff; border: 2.5px solid var(--ink); border-radius: 18px; box-shadow: var(--shadow); margin-top: .6rem; }
+  .price { font-family: var(--display); font-size: 1.6rem; }
+  .cat-link { display: inline-flex; align-items: center; gap: .3rem; font-weight: 700; font-size: .9rem; color: var(--blue); }
+  .cat-link :global(.icon) { width: 15px; height: 15px; }
+  .order { display: grid; gap: .8rem; margin-top: .3rem; }
+  .order label { display: grid; gap: .35rem; font-weight: 700; font-size: .92rem; }
+  .order small { font-weight: 400; color: var(--gray); }
+  .order input { font: 500 1rem var(--body); padding: .8rem 1rem; border: 2.5px solid var(--ink); border-radius: 12px; background: var(--paper); }
+  .order input:focus { outline: 3px solid var(--orange); outline-offset: 2px; }
+  .big { justify-content: center; font-size: 1.1rem; padding: 1rem 1.4rem; }
+  .ghost { justify-content: center; box-shadow: none; }
+  .sellos { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .6rem; }
+  .sellos li { display: flex; gap: .8rem; align-items: center; }
+  .sellos .ic { flex: none; width: 42px; height: 42px; display: grid; place-items: center; background: var(--paper-2); border: 2px solid var(--ink); border-radius: 10px; }
+  .sellos .ic :global(.icon) { width: 20px; height: 20px; }
+  .sellos strong { display: block; font-size: .95rem; }
+  .sellos small { color: var(--gray); font-size: .85rem; }
+  .pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; padding-bottom: clamp(2.5rem, 6vw, 4rem); }
+  .pager a { display: flex; align-items: center; gap: .8rem; padding: 1rem 1.2rem; border: 2.5px solid var(--ink); border-radius: 14px; background: #fff; text-decoration: none; font-weight: 700; line-height: 1.2; transition: transform .15s, box-shadow .15s; }
+  .pager a:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+  .pager small { display: block; font: 700 .7rem var(--mono); text-transform: uppercase; color: var(--gray); }
+  .pager .nx { justify-content: flex-end; text-align: right; }
+  .more { background: var(--paper-2); border-top: 2.5px solid var(--ink); padding: clamp(3.5rem, 8vw, 5.5rem) 0; }
+  .more h2 { margin-bottom: 2.2rem; }
+  .sticky-buy { display: none; }
+  @media (max-width: 860px) {
+    .sticky-buy { position: fixed; left: .6rem; right: .6rem; bottom: .6rem; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: .8rem; padding: .55rem .55rem .55rem 1rem; background: var(--ink); color: var(--paper); border-radius: 999px; font-weight: 700; font-size: .9rem; transform: translateY(140%); transition: transform .3s ease; }
+    .sticky-buy.on { transform: none; }
+    .sticky-buy span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .sticky-buy .btn { flex: none; padding: .6rem 1rem; box-shadow: none; border-color: var(--paper); }
+    .stamp { right: .4rem; bottom: -1rem; width: 96px; }
+    :global(body:has(.sticky-buy) .float) { display: none; }
+    :global(footer) { padding-bottom: 5rem; }
+  }
+</style>

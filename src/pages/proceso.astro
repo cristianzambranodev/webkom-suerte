@@ -2,47 +2,56 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../site.config';
-const fotos = [
-  { src: '/proceso/etiquetado.webp', w: 480, h: 600, alt: 'Manos poniendo la etiqueta de Suerte a una prenda', t: 'Cada prenda, a mano', d: 'Etiquetamos, revisamos y empacamos pieza por pieza.' },
-  { src: '/proceso/calcas.webp', w: 480, h: 540, alt: 'Calcas de Suerte en su empaque', t: 'Cortamos, pegamos, armamos', d: '«No creemos en atajos, creemos en hacerlo bien, aunque tome más tiempo.»' },
-  { src: '/proceso/empaque-reutilizable.webp', w: 480, h: 540, alt: 'Empaque reutilizable negro con la mano en llamas', t: 'La suerte jamás se desecha', d: 'Empacamos en bolsas reutilizables, para que la bolsa también se quede contigo.' },
-];
+import { waHref } from '../lib/contact';
 const tecnicas = [
-  { t: 'Ilustración', d: 'Personajes, símbolos y frases propias: la mano, el Daruma, el tigre.', c: 'var(--blue)', i: 'pen-tool' },
-  { t: 'Serigrafía', d: 'Diseños estampados capa por capa, color por color.', c: 'var(--red)', i: 'layers' },
-  { t: 'Bordado', d: 'Parches para llevar la suerte en la chaqueta, la gorra o la maleta.', c: 'var(--lime)', i: 'scissors' },
+  { t: 'Serigrafía', d: 'Capa por capa, color por color.', c: 'var(--red)', i: 'layers' },
+  { t: 'Bordado', d: 'Parches para la chaqueta, la gorra o la maleta.', c: 'var(--lime)', i: 'scissors' },
   { t: 'Tufting', d: 'Tapetes y piezas tejidas a mano, hilo por hilo.', c: 'var(--orange)', i: 'spool' },
-  { t: 'Vinilo', d: 'Calcas y cortes para llevar la marca a otras superficies.', c: 'var(--paper-2)', i: 'sticker' },
+  { t: 'Vinilo', d: 'Calcas y cortes para llevar la marca a todas partes.', c: 'var(--blue)', i: 'sticker' },
+];
+const pasos = [
+  { n: '01', t: 'La idea', d: 'Todo empieza en papel: personajes, símbolos y frases propias. La mano, el Daruma, el tigre.', img: '/marca/mano-suerte.webp', w: 720, h: 720, alt: 'La mano de Suerte haciendo cuernos, en rojo y con llamas azules', bg: 'var(--blue)', tec: false },
+  { n: '02', t: 'La técnica', d: 'Cada diseño pide su técnica. «Mientras otros esperan señales, nosotros cortamos, pegamos, armamos.»', img: '/proceso/calcas.webp', w: 480, h: 540, alt: 'Calcas de Suerte en su empaque', bg: 'var(--lime)', tec: true },
+  { n: '03', t: 'A mano', d: 'Etiquetamos, revisamos y empacamos pieza por pieza. «No creemos en atajos, creemos en hacerlo bien, aunque tome más tiempo.»', img: '/proceso/etiquetado.webp', w: 480, h: 600, alt: 'Manos poniendo la etiqueta de Suerte a una prenda', bg: 'var(--orange)', tec: false },
+  { n: '04', t: 'Empaque que se queda', d: 'Empacamos en bolsas reutilizables, para que la bolsa también se quede contigo. La suerte jamás se desecha.', img: '/proceso/empaque-reutilizable.webp', w: 480, h: 540, alt: 'Empaque reutilizable negro con la mano en llamas', bg: 'var(--red)', tec: false },
 ];
 ---
 <Base title="Proceso | Suerte" description="Así se hace Suerte en Medellín: ilustración, serigrafía, bordado, tufting y vinilo. Sin atajos, pieza por pieza." image="/proceso/etiquetado.webp">
-  <section class="page-hero">
+  <section class="page-hero p-hero">
     <div class="wrap">
-      <p class="tag">Proceso</p>
+      <p class="tag">Proceso · {site.city}</p>
       <h1>Sin atajos</h1>
-      <p class="lead">«Mientras otros esperan señales, nosotros cortamos, pegamos, armamos.»</p>
+      <p class="lead">De una idea en papel a una pieza que te acompaña. Así se hace cada cosa de Suerte, en cuatro pasos.</p>
+      <ol class="mini">{pasos.map((p) => <li><a href={`#paso-${p.n}`}><span>{p.n}</span>{p.t}</a></li>)}</ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap gal">
-      {fotos.map((f) => (
-        <figure>
-          <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" />
-          <figcaption><strong>{f.t}</strong><span>{f.d}</span></figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
-
-  <section class="tec">
+  <section class="steps">
     <div class="wrap">
-      <h2 class="h-xl">Lo que hacemos</h2>
-      <ul class="list">
-        {tecnicas.map((t) => (
-          <li style={`--c:${t.c}`}><span class="ic"><Icon name={t.i} /></span><div><h3>{t.t}</h3><p>{t.d}</p></div></li>
-        ))}
-      </ul>
+      {pasos.map((p, i) => (
+        <article class:list={['step', { rev: i % 2 === 1 }]} id={`paso-${p.n}`} style={`--bg:${p.bg}`}>
+          <figure><img src={p.img} alt={p.alt} width={p.w} height={p.h} loading={i === 0 ? 'eager' : 'lazy'} /></figure>
+          <div class="st">
+            <span class="num">{p.n}</span>
+            <h2>{p.t}</h2>
+            <p>{p.d}</p>
+            {p.tec && (
+              <ul class="tec">{tecnicas.map((t) => <li style={`--c:${t.c}`}><span class="ic"><Icon name={t.i} /></span><span><strong>{t.t}</strong><small>{t.d}</small></span></li>)}</ul>
+            )}
+          </div>
+        </article>
+      ))}
+      <article class="step last">
+        <div class="st">
+          <span class="num">05</span>
+          <h2>Llega a ti</h2>
+          <p>Escoges tu pieza, nos escribes y la preparamos para que llegue a tus manos.</p>
+          <div class="acts">
+            <a class="btn btn-lime" href="/productos/">Elige la tuya <Icon name="arrow" /></a>
+            <a class="btn" href={waHref('Hola Suerte, quiero pedir una pieza')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Escribir por WhatsApp</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -62,21 +71,36 @@ const tecnicas = [
   </section>
 </Base>
 <style>
-  .gal { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 1.4rem; align-items: start; }
-  @media (max-width: 860px) { .gal { grid-template-columns: 1fr 1fr; } .gal figure:first-child { grid-column: span 2; } }
-  @media (max-width: 520px) { .gal { grid-template-columns: 1fr; } .gal figure:first-child { grid-column: auto; } }
-  figure { margin: 0; border: 2.5px solid var(--ink); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: var(--shadow); }
-  figure img { width: 100%; height: auto; }
-  figcaption { display: grid; gap: .3rem; padding: 1rem 1.1rem 1.2rem; border-top: 2.5px solid var(--ink); }
-  figcaption strong { font-family: var(--display); font-weight: 400; font-size: 1.25rem; line-height: 1.1; }
-  figcaption span { font-size: .95rem; color: #3b3c38; }
-  .tec { background: var(--paper-2); border-block: 2.5px solid var(--ink); padding: clamp(4rem, 9vw, 6rem) 0; }
-  .list { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
-  .list li { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; padding: 1.2rem; }
-  .ic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; background: var(--c); border: 2.5px solid var(--ink); border-radius: 12px; }
-  .ic :global(.icon) { width: 26px; height: 26px; }
-  .list h3 { font-size: 1.35rem; margin-bottom: .3rem; }
-  .list p { font-size: .95rem; color: #3b3c38; }
+  .p-hero h1 { font-size: clamp(3.5rem, 12vw, 8rem); }
+  .mini { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .mini a { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem .45rem .45rem; border: 2.5px solid var(--ink); border-radius: 999px; background: #fff; text-decoration: none; font-weight: 700; font-size: .9rem; }
+  .mini span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: var(--lime); font: 700 .7rem var(--mono); }
+  .steps { padding: clamp(3rem, 7vw, 5rem) 0 clamp(4rem, 9vw, 6rem); }
+  .step { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding: clamp(2.5rem, 6vw, 4.5rem) 0; border-bottom: 2.5px dashed rgba(28,29,26,.25); scroll-margin-top: 90px; }
+  .step.rev figure { order: 2; }
+  .step figure { margin: 0; position: relative; border: 2.5px solid var(--ink); border-radius: 22px; overflow: hidden; background: var(--bg); box-shadow: 10px 10px 0 var(--ink); transform: rotate(-1.5deg); }
+  .step.rev figure { transform: rotate(1.5deg); }
+  .step figure img { width: 100%; height: auto; aspect-ratio: 4 / 4.4; object-fit: cover; }
+  .num { display: inline-block; font-family: var(--display); font-size: clamp(4rem, 10vw, 7rem); line-height: .8; color: var(--paper); -webkit-text-stroke: 2.5px var(--ink); text-shadow: 6px 6px 0 var(--bg, var(--lime)); }
+  .st h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 1rem 0 .8rem; }
+  .st > p { font-size: 1.1rem; max-width: 46ch; color: #2d2e2a; }
+  .tec { list-style: none; padding: 0; margin: 1.6rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .tec li { display: flex; gap: .7rem; align-items: center; background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; padding: .7rem .8rem; }
+  .tec .ic { flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--c); border: 2px solid var(--ink); border-radius: 10px; }
+  .tec .ic :global(.icon) { width: 20px; height: 20px; }
+  .tec strong { display: block; font-size: .95rem; }
+  .tec small { display: block; font-size: .8rem; color: var(--gray); line-height: 1.3; }
+  .last { grid-template-columns: 1fr; border-bottom: 0; text-align: center; justify-items: center; }
+  .last .num { --bg: var(--lime); }
+  .last .st > p { margin-inline: auto; }
+  .acts { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; margin-top: 1.6rem; }
+  @media (max-width: 860px) {
+    .step { grid-template-columns: 1fr; gap: 1.8rem; }
+    .step.rev figure { order: 0; }
+    .tec { grid-template-columns: 1fr; }
+    .step figure { box-shadow: 6px 6px 0 var(--ink); }
+    .step figure img { aspect-ratio: 4 / 3.2; height: auto; }
+  }
   .ustedes { background: var(--ink); color: var(--paper); padding: clamp(4rem, 9vw, 6.5rem) 0; }
   .ustedes .tag { color: var(--lime); }
   .ustedes h2 { max-width: 16ch; margin: .8rem 0 2rem; }

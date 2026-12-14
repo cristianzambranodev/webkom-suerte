@@ -1,9 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import ProductTile from '../components/ProductTile.astro';
-import Icon from '../components/Icon.astro';
-import { productos, categorias } from '../data/productos';
-import { site } from '../site.config';
+import Base from '../../layouts/Base.astro';
+import ProductTile from '../../components/ProductTile.astro';
+import Icon from '../../components/Icon.astro';
+import { productos, categorias } from '../../data/productos';
+import { site } from '../../site.config';
+import { waHref } from '../../lib/contact';
 ---
 <Base title="Productos | Suerte" description="Camisetas, camisas beisboleras, tote bags y calcas de Suerte, diseño independiente de Medellín. Pide la tuya por WhatsApp.">
   <section class="page-hero">
@@ -26,10 +27,10 @@ import { site } from '../site.config';
   </section>
   <section class="soon">
     <div class="wrap soon-in">
-      <p class="tag">Lo que viene</p>
-      <h2 class="h-xl">Próximo lanzamiento</h2>
-      <p class="lead">{site.preview ? 'Aquí anunciamos la próxima colección o drop de Suerte.' : ''} {site.preview && <span class="ph">Pendiente</span>}</p>
-      <a class="btn" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> Entérate primero en Instagram</a>
+      <p class="tag">A tu medida</p>
+      <h2 class="h-xl">¿La quieres con tu idea?</h2>
+      <p class="lead">«Aquí no se le niega suerte a nada ni nadie.» Cuéntanos qué tienes en mente y lo hablamos por WhatsApp.</p>
+      <a class="btn btn-lime" href={waHref('Hola Suerte, quiero una pieza personalizada')} target="_blank" rel="noopener"><Icon name="whatsapp" /> Cuéntanos tu idea</a>
     </div>
   </section>
 </Base>
